@@ -265,7 +265,9 @@ public class MBeanInfoFactory {
 
             if (!expressionsAllowed) {
                 Object defaultValue = getIfExists(attributeDefinition, value, DEFAULT);
-                descriptions.put(DEFAULT_VALUE_FIELD, defaultValue);
+                if (value.get(TYPE).asType()!=ModelType.LIST) {
+                    descriptions.put(DEFAULT_VALUE_FIELD, defaultValue);
+                }
                 if (value.has(ALLOWED)) {
                     if (value.get(TYPE).asType()!=ModelType.LIST){
                         List<ModelNode> allowed = value.get(ALLOWED).asList();
